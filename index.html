@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS HUD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hud-root">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="title">JARVIS — CORE</div>
+      <div id="statusLabel" class="status-label">Booting...</div>
+    </header>
+
+    <!-- Center area with reactor and boot -->
+    <main class="center-viewport">
+      <div class="reactor-wrap">
+        <div id="reactor" class="reactor">
+          <svg class="ring" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="gA" x1="0" x2="1">
+                <stop offset="0%" stop-color="var(--core-color)" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="var(--core-accent)" stop-opacity="0.6"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-outer" cx="100" cy="100" r="88" fill="none" stroke="url(#gA)" stroke-width="6" stroke-linecap="round" stroke-dasharray="6 18"/>
+          </svg>
+          <div id="core" class="core">
+            <div class="core-inner">
+              <div class="core-label">CORE</div>
+              <div id="corePct" class="core-pct">--%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boot panel -->
+      <section class="boot-panel">
+        <div class="boot-progress-wrap">
+          <div class="progress-title">Boot Progress</div>
+          <div class="progress-bar" aria-hidden="true">
+            <div id="progressFill" class="progress-fill"></div>
+            <div id="ripple" class="ripple"></div>
+          </div>
+          <div class="progress-meta">
+            <div id="bootState">BOOTING...</div>
+            <div id="bootPct">0%</div>
+          </div>
+        </div>
+
+        <div id="logs" class="boot-logs" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <!-- Footer telemetry -->
+    <footer class="footbar">
+      <div class="left-stats">
+        <div class="stat-row"><span>Uptime</span><strong id="uptime">00:00:00</strong></div>
+        <div class="stat-row"><span>CPU</span><strong id="cpuPct">--%</strong></div>
+        <div class="stat-row"><span>MEM</span><strong id="memPct">--%</strong></div>
+      </div>
+      <div class="right-stats">
+        <div class="stat-row"><span>Network</span><strong id="networkState">—</strong></div>
+        <div class="stat-row"><span>Battery</span><strong id="battery">—</strong></div>
+        <div class="stat-row"><span>Location</span><strong id="coords">—</strong></div>
+      </div>
+    </footer>
+
+    <!-- Conversation panel -->
+    <div id="convoPanel" class="convo-panel">
+      <div id="convoLog" class="convo-log"></div>
+      <input id="convoInput" type="text" placeholder="Type your message..." />
+      <button id="convoSend">Send</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

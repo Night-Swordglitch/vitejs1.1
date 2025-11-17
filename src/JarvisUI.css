@@ -1,0 +1,82 @@
+.jarvis-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  color: cyan;
+  background: black;
+  height: 100vh;
+  font-family: "Orbitron", sans-serif;
+}
+
+.panel {
+  width: 25%;
+  padding: 10px;
+  border: 1px solid cyan;
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+}
+
+.center-panel {
+  width: 40%;
+  text-align: center;
+}
+
+.arc-reactor {
+  margin: 40px auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 4px solid cyan;
+  animation: rotate 6s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reactor-core {
+  width: 120px;
+  height: 120px;
+  background: cyan;
+  border-radius: 50%;
+  box-shadow: 0 0 20px cyan, 0 0 40px cyan, 0 0 60px cyan;
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.boot-bar {
+  width: 80%;
+  height: 10px;
+  background: #033;
+  margin: 10px auto;
+  border-radius: 5px;
+}
+
+.boot-fill {
+  height: 100%;
+  background: cyan;
+  transition: width 0.1s;
+}
+
+.online-text {
+  font-size: 18px;
+  color: cyan;
+  text-shadow: 0 0 10px cyan;
+}
+
+.camera-box,
+.camera-feed {
+  width: 100%;
+  height: 150px;
+  background: #011;
+  border: 1px solid cyan;
+  border-radius: 8px;
+}
+
+.clickable {
+  color: lightgreen;
+  cursor: pointer;
+}
